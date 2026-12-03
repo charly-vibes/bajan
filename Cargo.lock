@@ -383,9 +383,9 @@ checksum = "3f9eec918d3f24069decb9af1554cad7c880e2da24a9afd88aca000531ab82c1"
 
 [[package]]
 name = "genesis-vibes"
-version = "0.14.0"
+version = "0.17.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "035384bccf353bc31110ba85c63fa29a8762976118f949d6f833865a8a013c53"
+checksum = "5a81f692ad235b9ca99665ee8ef80215aabb56f992a13e34c22b2690687def03"
 dependencies = [
  "clap",
  "clap_complete",
