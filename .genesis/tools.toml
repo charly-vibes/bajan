@@ -1,3 +1,10 @@
+[tools.wai]
+description = "Workflow manager for AI-assisted development"
+
+[tools.wai.detector]
+type = "directory"
+path = ".wai"
+
 [tools.testaruda]
 description = "Language-agnostic test selection engine"
 

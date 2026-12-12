@@ -49,3 +49,6 @@ target
 
 # turu repo-local whisper workspace: share notes, ignore machine-local usage counters
 .whisper/**/*.usage.jsonl
+
+# tool data dirs (managed by `ddl init --gates`)
+.testaruda/

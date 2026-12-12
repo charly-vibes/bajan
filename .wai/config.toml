@@ -2,8 +2,8 @@ plugins = []
 
 [project]
 name = "bajan"
-version = "2026.7.28"
+version = "2026.11.17"
 description = ""
-tool_commit = "872c206"
+tool_commit = "5a9a135"
 
 [llm]

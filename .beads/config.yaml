@@ -57,3 +57,30 @@ sync:
 # Secret keys (stored in this file but prefer env vars to avoid git exposure):
 # - linear.api_key  → use LINEAR_API_KEY env var instead
 # - github.token    → use GITHUB_TOKEN env var instead
+# ddl-ticket-schema:start
+# Ticket metadata schema — bd validates issue metadata against these
+# fields on bd create / bd update (a value violating the type, enum or
+# range is refused) and refuses bd close with an empty or terse (under
+# 20 char) reason. Fields marked `unless: epic` are not required for
+# issue_type=epic (epics carry no placeholder lane/estimate): bd 1.3.0's
+# schema is type-blind, so those fields are check-when-present for every
+# type and agents still declare them on actionable tickets. Write-once:
+# edit this span to change the schema; `ddl init --gates` never rewrites
+# an existing span.
+validation:
+  on-close: error
+  metadata:
+    mode: error
+    fields:
+      lane:
+        type: enum
+        required: false
+        unless: epic
+        values: [afk, hitl, design, review]
+      estimate_minutes:
+        type: int
+        required: false
+        unless: epic
+        min: 5
+        max: 240
+# ddl-ticket-schema:end
