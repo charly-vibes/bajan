@@ -22,8 +22,12 @@ jobs:
     timeout-minutes: 30
 
     steps:
+      # Full history: the record gates (kaya check --index, record lag)
+      # walk commits back to the last record anchor.
       - name: Checkout
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - name: Set up Rust
         uses: dtolnay/rust-toolchain@stable
