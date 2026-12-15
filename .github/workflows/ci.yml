@@ -36,23 +36,42 @@ jobs:
       - name: Install just
         uses: extractions/setup-just@v2
 
-      - name: Install ecosystem tools (§4 dogfood, pinned to released tags)
-        run: |
-          cargo install --locked --git https://github.com/charly-vibes/pretender --tag v0.6.0 pretender
-          cargo install --locked --git https://github.com/charly-vibes/testaruda --tag v0.5.9 testaruda
-          cargo install --locked --git https://github.com/charly-vibes/wai --tag v2026.11.11 wai-cli
-          cargo install --locked --git https://github.com/charly-vibes/dont --tag v0.2.2 dont-cli
-          npm install -g @fission-ai/openspec@1.15.0
-      - name: Install bd (beads, pinned)
+      # §4 (as amended by DDL-5e98.1.12): the committed .ddl/tools.lock is
+      # the install source. Bootstrap ddl from its pinned release
+      # (checksums.txt-verified), verify the environment applies without
+      # drift, provision every declared tool through `ddl install`
+      # (checksum-verified release channel into the shared store; the
+      # cargo/npm channels install with --root/--prefix as
+      # `Unverified-build`, design D3), then let the shims dir lead PATH
+      # for the job. ddl itself is the bootstrap binary — the lock's ddl
+      # row is satisfied by the running resolver.
+      # DDL_ALLOW_UNVERIFIED_RELEASE authorizes the legacy rows (bajan
+      # 0.1.0, kaya 0.4.1, podras 0.3.0, sad 0.2.0, specodelic 0.2.0)
+      # whose releases predate checksummed releases — the documented
+      # DDL-yts escape until those tools cut verified releases.
+      - name: Bootstrap ddl (pinned release, checksum-verified)
         run: |
           tmp=$(mktemp -d)
-          curl -fsSL https://github.com/gastownhall/beads/releases/download/v1.3.0/beads_1.3.0_linux_amd64.tar.gz -o "$tmp/bd.tgz"
-          # extract only the binary — the tarball also ships README/LICENSE/CHANGELOG
-          # which must not clobber the repo checkout
-          tar -xzf "$tmp/bd.tgz" -C "$tmp" bd
-          sudo mv "$tmp/bd" /usr/local/bin/bd
-      - name: Install kaya (pinned to released tag)
-        run: cargo install --locked kaya@0.4.1
+          cd "$tmp"
+          # sha256sum -c checks the checksums.txt entry against the file
+          # NAME, so download under the published names.
+          curl -fsSLO https://github.com/charly-vibes/dulce-de-leche/releases/download/v0.14.2/ddl_0.14.2_linux_amd64.tar.gz
+          curl -fsSLO https://github.com/charly-vibes/dulce-de-leche/releases/download/v0.14.2/checksums.txt
+          grep 'linux_amd64' checksums.txt | sha256sum -c -
+          tar -xzf ddl_0.14.2_linux_amd64.tar.gz
+          sudo mv ddl /usr/local/bin/ddl
+
+      - name: Verify locked environment (§4, from .ddl/tools.lock)
+        run: ddl sync --locked
+
+      - name: Provision the declared environment (store + shims)
+        env:
+          DDL_ALLOW_UNVERIFIED_RELEASE: "1"
+        run: |
+          for t in ah bajan bd dont kaya openspec podras pretender sad specodelic testaruda wai; do
+            ddl install "$t"
+          done
+          echo "$HOME/.ddl/shims" >> "$GITHUB_PATH"
       # §4 dogfood: installed tools must run, not just install
       - name: Smoke dogfooded tools
         env:
@@ -99,10 +118,31 @@ jobs:
       - name: Install just
         uses: extractions/setup-just@v2
 
-      - name: Install spec-corpus tools (pinned to released tags)
+      # Same lock-driven provisioning as the ci job — spk and ah come from
+      # the declared environment's shims.
+      - name: Bootstrap ddl (pinned release, checksum-verified)
         run: |
-          cargo install --locked --git https://github.com/charly-vibes/specodelic --tag v0.2.0 specodelic
-          cargo install --locked --git https://github.com/charly-vibes/espectacular --tag v0.8.0 espectacular
+          tmp=$(mktemp -d)
+          cd "$tmp"
+          # sha256sum -c checks the checksums.txt entry against the file
+          # NAME, so download under the published names.
+          curl -fsSLO https://github.com/charly-vibes/dulce-de-leche/releases/download/v0.14.2/ddl_0.14.2_linux_amd64.tar.gz
+          curl -fsSLO https://github.com/charly-vibes/dulce-de-leche/releases/download/v0.14.2/checksums.txt
+          grep 'linux_amd64' checksums.txt | sha256sum -c -
+          tar -xzf ddl_0.14.2_linux_amd64.tar.gz
+          sudo mv ddl /usr/local/bin/ddl
+
+      - name: Verify locked environment (§4, from .ddl/tools.lock)
+        run: ddl sync --locked
+
+      - name: Provision the declared environment (store + shims)
+        env:
+          DDL_ALLOW_UNVERIFIED_RELEASE: "1"
+        run: |
+          for t in ah bajan bd dont kaya openspec podras pretender sad specodelic testaruda wai; do
+            ddl install "$t"
+          done
+          echo "$HOME/.ddl/shims" >> "$GITHUB_PATH"
       # bajan's spec corpus is a real gate locally (spk lint + ah check on
       # every session); CI must not be weaker than the local discipline.
       - name: Lint the spec corpus
