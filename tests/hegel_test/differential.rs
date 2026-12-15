@@ -105,6 +105,7 @@ fn draw_text(tc: &TestCase) -> String {
 /// episode does not contain is avoided by construction here; the guard's
 /// refusal path itself is covered by the dedicated unit tests, not this
 /// alphabet.
+#[allow(clippy::too_many_arguments)] // test helper; its argument list is the alphabet
 fn build_insert(
     text: String,
     status: ClaimStatus,

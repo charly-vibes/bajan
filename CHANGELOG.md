@@ -3,6 +3,20 @@
 All notable changes to bajan. The format is loose — this project versions by
 milestone, not by cadence. Every entry links the spec or ticket that governs it.
 
+## v0.4.1 — 2026-12-15
+
+Maintenance release: environment/toolchain pinning and CI hardening since
+v0.4.0 (DDL-5f0m env rollout, DDL-v7xd release prep).
+
+- deps: genesis-vibes 0.17, and pin ddl to 0.14.3 (the npm store-bind fix)
+- fix(ci): checkout with full history so record gates can walk commits back
+  to their anchor
+- fix(ci): repair ddl's openspec npm-channel store entry (bind_npm_bin drops
+  dist)
+- chore(gates): arm EGRP gates via `ddl init --gates`
+- tests: hegel property tests for the store contract
+- CI conversion to the lockfile-based tool environment (DDL-5f0m)
+
 ## v0.4.0 — 2026-11-27
 
 Adoption release: the shared-infrastructure and research-record layers of the

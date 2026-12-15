@@ -395,7 +395,7 @@ fn spec_error_envelope(
         error,
         vec![],
     ))
-        .expect("envelope serialization cannot fail")
+    .expect("envelope serialization cannot fail")
 }
 
 /// Feedback envelope (genesis feedback integration): assemble, redact, and
@@ -1519,7 +1519,13 @@ pub fn run(command: Command, db_path: &str) -> String {
             dry_run,
             from_last_error,
             repo,
-        } => feedback_envelope(kind.clone(), title.as_deref(), *dry_run, *from_last_error, repo),
+        } => feedback_envelope(
+            kind.clone(),
+            title.as_deref(),
+            *dry_run,
+            *from_last_error,
+            repo,
+        ),
     };
     serde_json::to_string(&value).expect("envelope serialization cannot fail")
 }
