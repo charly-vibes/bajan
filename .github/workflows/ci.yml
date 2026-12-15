@@ -69,7 +69,7 @@ jobs:
 
       - name: Provision the declared environment (store + shims)
         run: |
-          for t in ah bajan bd dont kaya openspec podras pretender sad specodelic testaruda wai; do
+          for t in ah bd dont kaya openspec podras pretender sad specodelic testaruda wai; do
             ddl install "$t"
           done
           echo "$HOME/.ddl/shims" >> "$GITHUB_PATH"
@@ -141,7 +141,7 @@ jobs:
 
       - name: Provision the declared environment (store + shims)
         run: |
-          for t in ah bajan bd dont kaya openspec podras pretender sad specodelic testaruda wai; do
+          for t in ah bd dont kaya openspec podras pretender sad specodelic testaruda wai; do
             ddl install "$t"
           done
           echo "$HOME/.ddl/shims" >> "$GITHUB_PATH"
