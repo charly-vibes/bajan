@@ -2,25 +2,25 @@
 schema = 1
 
 [tools.ah]
-version = "0.8.0"
+version = "0.13.0"
 
 [tools.ah.targets.darwin-amd64]
-source = "https://github.com/charly-vibes/espectacular/releases/download/v0.8.0/ah_0.8.0_darwin_amd64.tar.gz"
+source = "https://github.com/charly-vibes/espectacular/releases/download/v0.13.0/ah_0.13.0_darwin_amd64.tar.gz"
 
 [tools.ah.targets.darwin-arm64]
-source = "https://github.com/charly-vibes/espectacular/releases/download/v0.8.0/ah_0.8.0_darwin_arm64.tar.gz"
+source = "https://github.com/charly-vibes/espectacular/releases/download/v0.13.0/ah_0.13.0_darwin_arm64.tar.gz"
 
 [tools.ah.targets.linux-amd64]
-source = "https://github.com/charly-vibes/espectacular/releases/download/v0.8.0/ah_0.8.0_linux_amd64.tar.gz"
+source = "https://github.com/charly-vibes/espectacular/releases/download/v0.13.0/ah_0.13.0_linux_amd64.tar.gz"
 
 [tools.ah.targets.linux-arm64]
-source = "https://github.com/charly-vibes/espectacular/releases/download/v0.8.0/ah_0.8.0_linux_arm64.tar.gz"
+source = "https://github.com/charly-vibes/espectacular/releases/download/v0.13.0/ah_0.13.0_linux_arm64.tar.gz"
 
 [tools.ah.targets.windows-amd64]
-source = "https://github.com/charly-vibes/espectacular/releases/download/v0.8.0/ah_0.8.0_windows_amd64.zip"
+source = "https://github.com/charly-vibes/espectacular/releases/download/v0.13.0/ah_0.13.0_windows_amd64.zip"
 
 [tools.ah.targets.windows-arm64]
-source = "https://github.com/charly-vibes/espectacular/releases/download/v0.8.0/ah_0.8.0_windows_arm64.zip"
+source = "https://github.com/charly-vibes/espectacular/releases/download/v0.13.0/ah_0.13.0_windows_arm64.zip"
 
 [tools.bajan]
 version = "0.4.1"
