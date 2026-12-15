@@ -49,10 +49,6 @@ jobs:
       # `Unverified-build`, design D3), then let the shims dir lead PATH
       # for the job. ddl itself is the bootstrap binary — the lock's ddl
       # row is satisfied by the running resolver.
-      # DDL_ALLOW_UNVERIFIED_RELEASE authorizes the legacy rows (bajan
-      # 0.1.0, kaya 0.4.1, podras 0.3.0, sad 0.2.0, specodelic 0.2.0)
-      # whose releases predate checksummed releases — the documented
-      # DDL-yts escape until those tools cut verified releases.
       - name: Bootstrap ddl (pinned release, checksum-verified)
         run: |
           tmp=$(mktemp -d)
@@ -72,8 +68,6 @@ jobs:
         run: ddl sync --locked
 
       - name: Provision the declared environment (store + shims)
-        env:
-          DDL_ALLOW_UNVERIFIED_RELEASE: "1"
         run: |
           for t in ah bajan bd dont kaya openspec podras pretender sad specodelic testaruda wai; do
             ddl install "$t"
@@ -146,8 +140,6 @@ jobs:
         run: ddl sync --locked
 
       - name: Provision the declared environment (store + shims)
-        env:
-          DDL_ALLOW_UNVERIFIED_RELEASE: "1"
         run: |
           for t in ah bajan bd dont kaya openspec podras pretender sad specodelic testaruda wai; do
             ddl install "$t"
