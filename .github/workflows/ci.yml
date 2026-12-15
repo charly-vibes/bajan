@@ -71,6 +71,13 @@ jobs:
           for t in ah bajan bd dont kaya openspec podras pretender sad specodelic testaruda wai; do
             ddl install "$t"
           done
+          # ddl's npm-channel bind copies the package's bin/openspec wrapper
+          # to the entry root; the wrapper's ESM import '../dist/…' then
+          # resolves to entry/dist, which nothing populates (upstream dulce
+          # bug in bind_npm_bin). Restore the package's own dist/ next to the
+          # copied wrapper until that ships a fix.
+          os_entry="$HOME/.ddl/store/openspec/2.1.0/linux-amd64"
+          cp -r "$os_entry/node_modules/@fission-ai/openspec/dist" "$os_entry/dist"
           echo "$HOME/.ddl/shims" >> "$GITHUB_PATH"
       # §4 dogfood: installed tools must run, not just install
       - name: Smoke dogfooded tools
@@ -142,6 +149,13 @@ jobs:
           for t in ah bajan bd dont kaya openspec podras pretender sad specodelic testaruda wai; do
             ddl install "$t"
           done
+          # ddl's npm-channel bind copies the package's bin/openspec wrapper
+          # to the entry root; the wrapper's ESM import '../dist/…' then
+          # resolves to entry/dist, which nothing populates (upstream dulce
+          # bug in bind_npm_bin). Restore the package's own dist/ next to the
+          # copied wrapper until that ships a fix.
+          os_entry="$HOME/.ddl/store/openspec/2.1.0/linux-amd64"
+          cp -r "$os_entry/node_modules/@fission-ai/openspec/dist" "$os_entry/dist"
           echo "$HOME/.ddl/shims" >> "$GITHUB_PATH"
       # bajan's spec corpus is a real gate locally (spk lint + ah check on
       # every session); CI must not be weaker than the local discipline.
