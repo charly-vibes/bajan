@@ -153,6 +153,40 @@ jobs:
           (cd bins/windows_amd64 && zip "../../dist/bajan_${VERSION}_windows_amd64.zip" bajan.exe)
           cd dist && sha256sum *.tar.gz *.zip > checksums.txt
 
+      # DDL-wof (SEC-03/06): charly-vibes origins must publish provenance.json
+      # — ddl refuses release downloads from this org without it (the escape
+      # removed in the DDL-v7xd fleet pass depends on this being present).
+      - name: Generate provenance manifest
+        env:
+          TAG: ${{ github.ref_name }}
+          REPO: ${{ github.repository }}
+        run: |
+          python3 - <<'EOF'
+          import hashlib, json, os
+          dist = "dist"
+          artifacts = {}
+          for name in sorted(os.listdir(dist)):
+              if name == "provenance.json":
+                  continue
+              path = os.path.join(dist, name)
+              if not os.path.isfile(path):
+                  continue
+              h = hashlib.sha256()
+              with open(path, "rb") as f:
+                  for chunk in iter(lambda: f.read(1 << 20), b""):
+                      h.update(chunk)
+              artifacts[name] = h.hexdigest()
+          provenance = {
+              "repository": os.environ["REPO"],
+              "workflow": "Release",
+              "tag": os.environ["TAG"],
+              "artifacts": artifacts,
+          }
+          with open(os.path.join(dist, "provenance.json"), "w") as f:
+              json.dump(provenance, f, indent=2, sort_keys=True)
+              f.write("\n")
+          EOF
+
       - name: Create GitHub release
         run: |
           TAG="${GITHUB_REF_NAME}"
