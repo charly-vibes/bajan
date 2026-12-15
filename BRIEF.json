@@ -1,32 +1,32 @@
 {
   "ok": true,
   "envelope_version": "0.1",
-  "cli_version": "0.4.0",
+  "cli_version": "0.5.0",
   "envelope_kind": "ok",
   "data": {
     "schema_version": "brief.v1",
-    "as_of": "2026-12-12",
-    "generated_at": "2026-12-12T14:16:38.629465708Z",
+    "as_of": "2026-12-15",
+    "generated_at": "2026-12-15T18:47:58.671686888Z",
     "sources": [
       {
         "name": "beads",
-        "status": "present",
-        "observed_at": "2026-11-27T23:01:04Z",
-        "staleness": "stale",
-        "detail": null
+        "status": "missing",
+        "observed_at": null,
+        "staleness": "unknown",
+        "detail": ".beads/issues.jsonl does not exist"
       },
       {
         "name": "git",
         "status": "present",
-        "observed_at": "2026-12-03T21:42:59Z",
-        "staleness": "stale",
+        "observed_at": "2026-12-15T18:47:56Z",
+        "staleness": "fresh",
         "detail": null
       },
       {
         "name": "openspec",
         "status": "present",
-        "observed_at": "2026-12-03T21:43:00.072851939Z",
-        "staleness": "fresh",
+        "observed_at": "2026-11-25T17:53:57Z",
+        "staleness": "stale",
         "detail": null
       },
       {
@@ -50,255 +50,49 @@
     },
     "purpose_lite": null,
     "focus": [],
-    "in_flight": [
-      {
-        "id": "bajan-42n",
-        "title": "Evidence anchors: persistent, resolvable evidence references for claims (B1)",
-        "status": "deferred",
-        "priority": 0,
-        "blocked_by": [],
-        "age_days": 38,
-        "reason": null,
-        "confirmed_at": null
-      },
-      {
-        "id": "bajan-khw",
-        "title": "Entity identity registry: reviewed assertions, never auto-merge (B2)",
-        "status": "deferred",
-        "priority": 1,
-        "blocked_by": [
-          "bajan-42n"
-        ],
-        "age_days": 38,
-        "reason": null,
-        "confirmed_at": null
-      },
-      {
-        "id": "bajan-4rj",
-        "title": "bug: days_from_iso accepts non-canonical dates — leading + year and month/day beyond calendar",
-        "status": "open",
-        "priority": 2,
-        "blocked_by": [],
-        "age_days": 15,
-        "reason": null,
-        "confirmed_at": null
-      },
-      {
-        "id": "bajan-7n3",
-        "title": "bug: dump/restore drops the audits, restages, evidence_refs, evidence_checks tables — human decision trail lost on rebuild",
-        "status": "open",
-        "priority": 2,
-        "blocked_by": [],
-        "age_days": 15,
-        "reason": null,
-        "confirmed_at": null
-      },
-      {
-        "id": "bajan-a57",
-        "title": "Burn-in: real-provider LLM smoke run at book scale — cost/latency/failure profile",
-        "status": "open",
-        "priority": 2,
-        "blocked_by": [],
-        "age_days": 73,
-        "reason": null,
-        "confirmed_at": null
-      },
-      {
-        "id": "bajan-b1z",
-        "title": "Temporal semantics: bitemporal as-of queries beyond optional string dates (B5)",
-        "status": "deferred",
-        "priority": 2,
-        "blocked_by": [],
-        "age_days": 38,
-        "reason": null,
-        "confirmed_at": null
-      },
-      {
-        "id": "bajan-j7m",
-        "title": "Typed domain relation assertions: optional namespaced statement layer (B4)",
-        "status": "deferred",
-        "priority": 2,
-        "blocked_by": [],
-        "age_days": 38,
-        "reason": null,
-        "confirmed_at": null
-      },
-      {
-        "id": "bajan-trd",
-        "title": "bug: insert_claim returns claim_count()-1, not the written row's key — lineage attaches to wrong/sparse key",
-        "status": "open",
-        "priority": 2,
-        "blocked_by": [],
-        "age_days": 15,
-        "reason": null,
-        "confirmed_at": null
-      },
-      {
-        "id": "bajan-4hv",
-        "title": "Implement openspec change add-optional-jev-verification",
-        "status": "open",
-        "priority": 3,
-        "blocked_by": [
-          "bajan-sbs"
-        ],
-        "age_days": 73,
-        "reason": null,
-        "confirmed_at": null
-      },
-      {
-        "id": "bajan-kl8",
-        "title": "Dont interop adapter: export claims/evidence refs, import decision records (B7, experiment only)",
-        "status": "deferred",
-        "priority": 3,
-        "blocked_by": [],
-        "age_days": 38,
-        "reason": null,
-        "confirmed_at": null
-      },
-      {
-        "id": "bajan-sbs",
-        "title": "HITL gate: approve openspec proposal add-optional-jev-verification",
-        "status": "open",
-        "priority": 3,
-        "blocked_by": [],
-        "age_days": 73,
-        "reason": null,
-        "confirmed_at": null
-      },
-      {
-        "id": "bajan-oyw",
-        "title": "Track upstream specodelic resolver fix (charly-vibes/specodelic#1)",
-        "status": "deferred",
-        "priority": 4,
-        "blocked_by": [],
-        "age_days": 74,
-        "reason": null,
-        "confirmed_at": null
-      }
-    ],
-    "blocked": [
-      {
-        "id": "bajan-khw",
-        "title": "Entity identity registry: reviewed assertions, never auto-merge (B2)",
-        "status": "deferred",
-        "priority": 1,
-        "blocked_by": [
-          "bajan-42n"
-        ],
-        "age_days": 38,
-        "reason": null,
-        "confirmed_at": null
-      },
-      {
-        "id": "bajan-4hv",
-        "title": "Implement openspec change add-optional-jev-verification",
-        "status": "open",
-        "priority": 3,
-        "blocked_by": [
-          "bajan-sbs"
-        ],
-        "age_days": 73,
-        "reason": null,
-        "confirmed_at": null
-      }
-    ],
-    "next": [
-      {
-        "id": "bajan-4rj",
-        "title": "bug: days_from_iso accepts non-canonical dates — leading + year and month/day beyond calendar",
-        "status": "open",
-        "priority": 2,
-        "blocked_by": [],
-        "age_days": 15,
-        "reason": null,
-        "confirmed_at": null
-      },
-      {
-        "id": "bajan-7n3",
-        "title": "bug: dump/restore drops the audits, restages, evidence_refs, evidence_checks tables — human decision trail lost on rebuild",
-        "status": "open",
-        "priority": 2,
-        "blocked_by": [],
-        "age_days": 15,
-        "reason": null,
-        "confirmed_at": null
-      },
-      {
-        "id": "bajan-a57",
-        "title": "Burn-in: real-provider LLM smoke run at book scale — cost/latency/failure profile",
-        "status": "open",
-        "priority": 2,
-        "blocked_by": [],
-        "age_days": 73,
-        "reason": null,
-        "confirmed_at": null
-      },
-      {
-        "id": "bajan-trd",
-        "title": "bug: insert_claim returns claim_count()-1, not the written row's key — lineage attaches to wrong/sparse key",
-        "status": "open",
-        "priority": 2,
-        "blocked_by": [],
-        "age_days": 15,
-        "reason": null,
-        "confirmed_at": null
-      },
-      {
-        "id": "bajan-sbs",
-        "title": "HITL gate: approve openspec proposal add-optional-jev-verification",
-        "status": "open",
-        "priority": 3,
-        "blocked_by": [],
-        "age_days": 73,
-        "reason": null,
-        "confirmed_at": null
-      }
-    ],
+    "in_flight": [],
+    "blocked": [],
+    "next": [],
     "parked": [],
     "needs_retriage": [],
     "recent": [
       {
-        "sha": "a19ea731ca13a7c4ef7d499056909a33eaaf1aff",
-        "committed_at": "2026-12-03T21:42:59Z",
-        "subject": "deps: genesis-vibes 0.17",
+        "sha": "bae3cbbd6f095c04a9ca6d4ac683b9f89709421b",
+        "committed_at": "2026-12-15T18:47:56Z",
+        "subject": "chore: fleet pass - ddl 0.15.0, verified bajan/kaya/podras releases, retire versions.ddl.toml, drop unverified escape",
         "outcome": null
       },
       {
-        "sha": "a22ff47507a2b9c3f71eadc8422e02d30a799aa2",
-        "committed_at": "2026-11-27T23:29:32Z",
-        "subject": "chore(wai): close session handoff",
+        "sha": "6f876040c7927ce1442ec865df8c60683fa90e81",
+        "committed_at": "2026-12-15T17:21:05Z",
+        "subject": "Merge pull request #2 from charly-vibes/feat/release-v0.4.1",
         "outcome": null
       },
       {
-        "sha": "d8a8d6c18dfe2971260ce8ec95d45b9fc0ff4297",
-        "committed_at": "2026-11-27T23:27:24Z",
-        "subject": "chore: bd state (llg/4rj/7n3/trd notes) + baseline refresh",
+        "sha": "08a681064dfdef1cb2c9ac704792f6fb89c07a2c",
+        "committed_at": "2026-12-15T17:11:16Z",
+        "subject": "fix: clear pre-existing clippy lints (DDL-v7xd release prep)",
         "outcome": null
       },
       {
-        "sha": "430cc3110b3479d871bd2dd0a01a4489ae0575e9",
-        "committed_at": "2026-11-27T23:25:33Z",
-        "subject": "chore(whisper): kaya/hegel durables + branch handoff",
+        "sha": "243a539921a163d111e1720b7fa0c38a2ca46048",
+        "committed_at": "2026-12-15T17:03:26Z",
+        "subject": "style: cargo fmt - clears the pre-existing fmt-check baseline (DDL-v7xd release prep)",
         "outcome": null
       },
       {
-        "sha": "8f7a119a75232512f6b9312b2f850ec352f77a38",
-        "committed_at": "2026-11-27T23:02:32Z",
-        "subject": "chore: pipeline run state for bajan-llg",
+        "sha": "e91e09defffd5e9f0e954172dba9e9fb783ef389",
+        "committed_at": "2026-12-15T16:55:00Z",
+        "subject": "chore(release): prepare bajan v0.4.1 (DDL-v7xd)",
         "outcome": null
       }
     ],
     "health": {
-      "status": "amber",
-      "basis": "signals",
-      "signals": [
-        {
-          "kind": "orphan_commits",
-          "reason": "1 commits in the 14-day window link no tracker id or open work-item path: a19ea731ca13a7c4ef7d499056909a33eaaf1aff (deps: genesis-vibes 0.17)"
-        }
-      ],
+      "status": "unknown",
+      "basis": "none",
+      "signals": [],
       "owner": null,
-      "reason": "orphan_commits: 1 commits in the 14-day window link no tracker id or open work-item path: a19ea731ca13a7c4ef7d499056909a33eaaf1aff (deps: genesis-vibes 0.17)"
+      "reason": null
     },
     "truncation": {
       "applied": true,
@@ -306,9 +100,15 @@
         "recent": 195
       }
     },
-    "head_sha": "a19ea731ca13a7c4ef7d499056909a33eaaf1aff",
-    "source_hash": "b81e7a945e387ce037c314516bcb793076ec6be518fe7c6457b111838702c5c5",
-    "warnings": []
+    "head_sha": "bae3cbbd6f095c04a9ca6d4ac683b9f89709421b",
+    "source_hash": "613d5f693c80f2ff0c15c370c23b7906193840e3d69ac7e0c3bc55393db33ade",
+    "warnings": [
+      {
+        "source": "beads",
+        "code": "beads_missing",
+        "detail": "missing .beads/issues.jsonl"
+      }
+    ]
   },
   "warnings": [],
   "hints": [],
