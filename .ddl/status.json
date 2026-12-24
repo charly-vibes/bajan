@@ -1,0 +1,450 @@
+{
+  "ok": true,
+  "envelope_version": "0.1",
+  "schema_version": "repo-status.v1",
+  "generated_at": "2026-12-24T19:45:34.879146391+00:00",
+  "header": "Repo status record — produced by ddl (ddl status --refresh); the generated_at timestamp is the write stamp of this record, and this file (.ddl/status.json) is the single source of truth for repo status. Hand-written status documents are not authoritative.",
+  "data": {
+    "feeds": [
+      {
+        "name": "podras",
+        "observed_at": "2026-12-24T19:45:34.405614340+00:00",
+        "staleness": "fresh",
+        "payload": {
+          "cli_version": "0.5.1",
+          "data": {
+            "as_of": "2026-12-24",
+            "blocked": [],
+            "curation": {
+              "confirmed_at": null,
+              "updated_at": "2026-11-18T21:12:09.267748551Z"
+            },
+            "focus": [],
+            "generated_at": "2026-12-24T19:45:34.290795341Z",
+            "head_sha": "dd7ff9cb71423f604eba855d327d0839be9b590c",
+            "health": {
+              "basis": "none",
+              "owner": null,
+              "reason": null,
+              "signals": [],
+              "status": "unknown"
+            },
+            "in_flight": [],
+            "needs_retriage": [],
+            "next": [],
+            "parked": [],
+            "purpose_lite": null,
+            "recent": [
+              {
+                "committed_at": "2026-12-15T19:36:09Z",
+                "outcome": null,
+                "sha": "dd7ff9cb71423f604eba855d327d0839be9b590c",
+                "subject": "Merge pull request #5 from charly-vibes/release/v0.4.2-ah-verified"
+              },
+              {
+                "committed_at": "2026-12-15T19:33:43Z",
+                "outcome": null,
+                "sha": "b098e92c58bc7be388bb72ed49879ecca9d6ff77",
+                "subject": "fix: .wai symlink to the relocated .ddl/wai - released wai (2026.11.17) still resolves CONFIG_DIR=.wai (DDL-0p6t's regenerate-symlinks-on-clone shape)"
+              },
+              {
+                "committed_at": "2026-12-15T19:30:29Z",
+                "outcome": null,
+                "sha": "28db021cf36107d62921c77b726fc536735f4784",
+                "subject": "chore: rows to verified-capable releases - pretender 0.14.0, sad 0.3.0, specodelic 0.16.0, dont 0.4.2, self 0.4.2, ddl 0.15.1 (provenance+checksums era)"
+              },
+              {
+                "committed_at": "2026-12-15T19:21:59Z",
+                "outcome": null,
+                "sha": "fbb961e022953e2b8aebec748ff990c9caf788fc",
+                "subject": "fix(ci): the bootstrap FILENAME must match the release version too (asset 404)"
+              },
+              {
+                "committed_at": "2026-12-15T19:19:54Z",
+                "outcome": null,
+                "sha": "5837a0d1ded3be8de1d2e7a94abd587110e51529",
+                "subject": "ci: bootstrap ddl v0.15.1 - the ./ checksums fix the declared bajan 0.4.2 / kaya 0.4.2 installs need"
+              }
+            ],
+            "schema_version": "brief.v1",
+            "source_hash": "eac91c07431edca6cbec7f5c5d5047c2edf55db2e7dfacd97f5501a556b8f966",
+            "sources": [
+              {
+                "detail": ".beads/issues.jsonl does not exist",
+                "name": "beads",
+                "observed_at": null,
+                "staleness": "unknown",
+                "status": "missing"
+              },
+              {
+                "detail": null,
+                "name": "git",
+                "observed_at": "2026-12-15T19:36:09Z",
+                "staleness": "stale",
+                "status": "present"
+              },
+              {
+                "detail": null,
+                "name": "openspec",
+                "observed_at": "2026-11-25T17:53:57Z",
+                "staleness": "stale",
+                "status": "present"
+              },
+              {
+                "detail": null,
+                "name": "whisper",
+                "observed_at": "2026-11-27T23:25:06Z",
+                "staleness": "stale",
+                "status": "present"
+              },
+              {
+                "detail": null,
+                "name": "curation",
+                "observed_at": "2026-11-18T21:12:09.267748551Z",
+                "staleness": "stale",
+                "status": "present"
+              }
+            ],
+            "truncation": {
+              "applied": true,
+              "omitted_counts": {
+                "recent": 195
+              }
+            },
+            "warnings": [
+              {
+                "code": "beads_missing",
+                "detail": "missing .beads/issues.jsonl",
+                "source": "beads"
+              }
+            ]
+          },
+          "envelope_kind": "ok",
+          "envelope_version": "0.1",
+          "hints": [],
+          "meta": {
+            "duration_ms": 0,
+            "request_id": null,
+            "tx": null
+          },
+          "ok": true,
+          "warnings": []
+        }
+      },
+      {
+        "name": "bd",
+        "observed_at": "2026-12-24T19:45:34.687650788+00:00",
+        "staleness": "fresh",
+        "payload": [
+          {
+            "comment_count": 0,
+            "created_at": "2026-11-04T13:43:36Z",
+            "created_by": "charly vibes",
+            "dependency_count": 0,
+            "dependent_count": 1,
+            "description": "Evidence anchors (doc §4 B1) — CONDITIONAL per Rule-of-5 review. Value case is cross-carrier anchor resolution, which requires (a) a Sunset-side anchor producer and (b) a Sunset→bajan adapter that exists in neither repo (bajan converters are epub/html/md/pdf2bajan; Sunset outputs DSC). Current corpus is EPUB books where the existing Evidence::Span locator suffices. NOTE: Sunset README declares DSC retains 'locations, producer identity, transformations, disagreements and omissions' — S1/S2 may be partially built there (TypeSafe verified@0.57, REVIEW_REQUIRED — declared purpose ≠ implemented runtime). Reactivate when a PDF/scanned corpus enters bajan or Sunset integration actually starts; until then keep ClaimNode frozen and Evidence::Span as-is.",
+            "id": "bajan-42n",
+            "issue_type": "task",
+            "owner": "charly.vibes@proton.me",
+            "priority": 0,
+            "status": "deferred",
+            "title": "Evidence anchors: persistent, resolvable evidence references for claims (B1)",
+            "updated_at": "2026-11-04T13:56:05Z"
+          },
+          {
+            "comment_count": 0,
+            "created_at": "2026-11-04T13:43:47Z",
+            "created_by": "charly vibes",
+            "dependencies": [
+              {
+                "created_at": "2026-11-04T13:44:03Z",
+                "created_by": "charly vibes",
+                "depends_on_id": "bajan-42n",
+                "issue_id": "bajan-khw",
+                "metadata": "{}",
+                "type": "blocks"
+              }
+            ],
+            "dependency_count": 1,
+            "dependent_count": 0,
+            "description": "Entity identity registry (doc §4 B2). YAGNI per Rule-of-5 review 2026-11-04: the two-domain gate is untestable — bajan's entire measured workload is ONE corpus (Profit First, evals/results.md: 'the decision waits for the harness and a multi-book corpus'). Reactivate only when a second domain/corpus with real identity-ambiguity cases exists. TypeSafe verify: verified@0.73 (REVIEW_REQUIRED).",
+            "id": "bajan-khw",
+            "issue_type": "task",
+            "owner": "charly.vibes@proton.me",
+            "priority": 1,
+            "status": "deferred",
+            "title": "Entity identity registry: reviewed assertions, never auto-merge (B2)",
+            "updated_at": "2026-11-04T13:50:05Z"
+          },
+          {
+            "comment_count": 0,
+            "created_at": "2026-12-24T19:45:14Z",
+            "created_by": "charly vibes",
+            "dependency_count": 0,
+            "dependent_count": 0,
+            "description": "Fleet rollout (DDL-3jm9): adopt the standard gate, wire just ci + CI bootstrap on ddl 0.15.2, prove gate green in CI, merge.",
+            "id": "bajan-0ks",
+            "issue_type": "task",
+            "labels": [
+              "afk",
+              "complexity:s"
+            ],
+            "metadata": {
+              "estimate_minutes": 30,
+              "lane": "afk"
+            },
+            "owner": "charly.vibes@proton.me",
+            "priority": 2,
+            "status": "open",
+            "title": "Enroll bajan in ddl gates standard",
+            "updated_at": "2026-12-24T19:45:17Z"
+          },
+          {
+            "comment_count": 0,
+            "created_at": "2026-11-27T22:53:13Z",
+            "created_by": "charly vibes",
+            "dependency_count": 0,
+            "dependent_count": 0,
+            "description": "Source: bajan/llg Hegel implementation prep; research artifact antithesis/scratchbook/date-roundtrip-and-canonical-acceptance.md. days_from_iso (src/query.rs:62-79): (1) length/dash pre-filter passes '+026-01-01' and \"+026\".parse::<i64>() succeeds, so non-canonical years parse; (2) validity check is only month 1..=12 and day 1..=31 — no month-length or leap-year validation, so '2024-02-30' parses. Both violate s == iso_from_days(d); accepted values shift data_cutoff staleness arithmetic (src/query.rs:243,380). Red tests live in tests/hegel_test/dates.rs (ignore-gated, linked here).",
+            "id": "bajan-4rj",
+            "issue_type": "bug",
+            "notes": "Confirmed red in hegel tests (tests/hegel_test/dates.rs, 3 ignored tests).",
+            "owner": "charly.vibes@proton.me",
+            "priority": 2,
+            "status": "open",
+            "title": "bug: days_from_iso accepts non-canonical dates — leading + year and month/day beyond calendar",
+            "updated_at": "2026-11-27T23:01:04Z"
+          },
+          {
+            "comment_count": 0,
+            "created_at": "2026-11-27T22:53:13Z",
+            "created_by": "charly vibes",
+            "dependency_count": 0,
+            "dependent_count": 0,
+            "description": "Source: bajan/llg Hegel implementation prep; research artifact antithesis/scratchbook/dump-restore-preserves-human-decision-trail.md. ExtractionDump (sqlite.rs:375-427) carries no fields for the audits/restages/evidence_refs/evidence_checks tables (created at :74,:97,:153,:159; written at :2824,:2080,:1066,:1087) and restore_extraction_output (:1530-1643) restores none of them — the dump is lossy by construction. Open owner question: is the audit trail inside the 'rebuild reproduces the graph exactly' contract, or does the property narrow to the graph only? Red tests live in tests/hegel_test/decision_trail.rs (ignore-gated, linked here).",
+            "id": "bajan-7n3",
+            "issue_type": "bug",
+            "notes": "Confirmed red in hegel tests (tests/hegel_test/decision_trail.rs, 2 ignored tests).",
+            "owner": "charly.vibes@proton.me",
+            "priority": 2,
+            "status": "open",
+            "title": "bug: dump/restore drops the audits, restages, evidence_refs, evidence_checks tables — human decision trail lost on rebuild",
+            "updated_at": "2026-11-27T23:01:04Z"
+          },
+          {
+            "comment_count": 0,
+            "created_at": "2026-11-27T22:53:12Z",
+            "created_by": "charly vibes",
+            "dependency_count": 0,
+            "dependent_count": 0,
+            "description": "Source: bajan/llg Hegel implementation prep; research artifact antithesis/scratchbook/insert-claim-key-addresses-the-written-row.md. Key allocation is MAX(claim_key)+1 (sqlite.rs:1192) but the return is claim_count()-1 (sqlite.rs:1208) and lineage is inserted for the returned value (sqlite.rs:1209). On sparse persisted keys (legitimate: restore inserts DumpedClaim.claim_key verbatim at :1547) the returned key names no row or another claim's row. All three clauses of the property fail. Red tests live in tests/hegel_test/key_identity.rs (ignore-gated, linked here).",
+            "id": "bajan-trd",
+            "issue_type": "bug",
+            "notes": "Confirmed red in hegel tests (tests/hegel_test/key_identity.rs, 2 ignored tests).",
+            "owner": "charly.vibes@proton.me",
+            "priority": 2,
+            "status": "open",
+            "title": "bug: insert_claim returns claim_count()-1, not the written row's key — lineage attaches to wrong/sparse key",
+            "updated_at": "2026-11-27T23:01:04Z"
+          },
+          {
+            "comment_count": 0,
+            "created_at": "2026-11-04T13:44:21Z",
+            "created_by": "charly vibes",
+            "dependency_count": 0,
+            "dependent_count": 0,
+            "description": "Bitemporal as-of queries (doc §4 B5). YAGNI per Rule-of-5 review: no as-of query workload exists; the EARS example is Bogart-shaped (legal retroactivity) with no Bogart→bajan integration active. Reactivate only when an as-of query demonstrably fails under current optional string dates.",
+            "id": "bajan-b1z",
+            "issue_type": "task",
+            "owner": "charly.vibes@proton.me",
+            "priority": 2,
+            "status": "deferred",
+            "title": "Temporal semantics: bitemporal as-of queries beyond optional string dates (B5)",
+            "updated_at": "2026-11-04T13:50:06Z"
+          },
+          {
+            "comment_count": 0,
+            "created_at": "2026-11-04T13:44:03Z",
+            "created_by": "charly vibes",
+            "dependency_count": 0,
+            "dependent_count": 0,
+            "description": "Typed domain relations (doc §4 B4). YAGNI per Rule-of-5 review: no consumer workload exercises domain predicates; EdgeLabel meta-relations cover current use. Reactivate only when a real multi-document relation workload arrives. TypeSafe: below-gate finding context.",
+            "id": "bajan-j7m",
+            "issue_type": "task",
+            "owner": "charly.vibes@proton.me",
+            "priority": 2,
+            "status": "deferred",
+            "title": "Typed domain relation assertions: optional namespaced statement layer (B4)",
+            "updated_at": "2026-11-04T13:50:06Z"
+          },
+          {
+            "assignee": "charly vibes",
+            "comment_count": 2,
+            "created_at": "2026-09-30T23:03:35Z",
+            "created_by": "charly vibes",
+            "dependency_count": 0,
+            "dependent_count": 0,
+            "description": "The LLM extraction + contradiction-proposal paths are proven only against scripted transports and a fake OpenAI server (tests/llm_extractor.rs). Nobody has run bajan against a REAL endpoint at book scale. Run one real smoke: an actual book through a converter, BAJAN_EXTRACTOR=llm with a real provider, record cost, wall-clock, per-episode failure profile, and how gate rejections / exhaustion / parking behave outside tests. ACCEPTANCE: burn-in notes committed (docs/ or .wai resource); every anomaly either fixed or filed; no code change required if behavior is honest. ANTI-GOALS: no behavior change to make a real provider look good — the run documents reality. NOTE: needs user-authorized API key + spend (credentials gate).",
+            "estimated_minutes": 45,
+            "id": "bajan-a57",
+            "issue_type": "task",
+            "labels": [
+              "afk",
+              "complexity:m",
+              "in-progress"
+            ],
+            "metadata": {
+              "base_commit": "ddde0357b8d74ddf7cd34eeb94252a004adb4454",
+              "files": []
+            },
+            "owner": "charly.vibes@proton.me",
+            "priority": 2,
+            "started_at": "2026-10-01T17:54:34Z",
+            "status": "open",
+            "title": "Burn-in: real-provider LLM smoke run at book scale — cost/latency/failure profile",
+            "updated_at": "2026-11-27T20:37:29Z"
+          },
+          {
+            "comment_count": 0,
+            "created_at": "2026-11-04T13:44:21Z",
+            "created_by": "charly vibes",
+            "dependency_count": 0,
+            "dependent_count": 0,
+            "description": "Dont interop adapter (doc §4 B7). YAGNI per Rule-of-5 review: no measured duplicated-rules cost; doc itself gates on 'experiment only' + measurable reduction. Park until dont policy enforcement over bajan claims is an actual workflow.",
+            "id": "bajan-kl8",
+            "issue_type": "task",
+            "owner": "charly.vibes@proton.me",
+            "priority": 3,
+            "status": "deferred",
+            "title": "Dont interop adapter: export claims/evidence refs, import decision records (B7, experiment only)",
+            "updated_at": "2026-11-04T13:50:06Z"
+          },
+          {
+            "comment_count": 0,
+            "created_at": "2026-09-30T21:11:18Z",
+            "created_by": "charly vibes",
+            "dependency_count": 0,
+            "dependent_count": 1,
+            "description": "HUMAN-ONLY gate ticket (never close automatically): review openspec/changes/add-optional-jev-verification (proposal.md + tasks.md) and approve or reject. bajan-4hv (the implementation) is blocked on this ticket — bd ready will not surface it until this closes. Approval = close this ticket with a note naming the decision and date. Rejection = close with the rejection rationale; bajan-4hv then gets updated or closed accordingly.",
+            "estimated_minutes": 15,
+            "id": "bajan-sbs",
+            "issue_type": "task",
+            "labels": [
+              "complexity:m",
+              "hitl"
+            ],
+            "metadata": {
+              "files": [
+                "openspec/changes/add-optional-jev-verification/proposal.md",
+                "openspec/changes/add-optional-jev-verification/tasks.md"
+              ]
+            },
+            "owner": "charly.vibes@proton.me",
+            "priority": 3,
+            "status": "open",
+            "title": "HITL gate: approve openspec proposal add-optional-jev-verification",
+            "updated_at": "2026-11-27T20:37:23Z"
+          },
+          {
+            "comment_count": 0,
+            "created_at": "2026-09-30T15:08:11Z",
+            "created_by": "charly vibes",
+            "dependencies": [
+              {
+                "created_at": "2026-09-30T21:11:18Z",
+                "created_by": "charly vibes",
+                "depends_on_id": "bajan-sbs",
+                "issue_id": "bajan-4hv",
+                "metadata": "{}",
+                "type": "blocks"
+              },
+              {
+                "created_at": "2026-11-11T12:32:55Z",
+                "created_by": "charly vibes",
+                "depends_on_id": "bajan-w17",
+                "issue_id": "bajan-4hv",
+                "metadata": "{}",
+                "type": "blocks"
+              }
+            ],
+            "dependency_count": 2,
+            "dependent_count": 0,
+            "description": "Placeholder for the approved-but-deferred implementation of openspec/changes/add-optional-jev-verification — optional TypeSafe (Jev) verification at the extraction seam (opt-in, disabled by default, per-episode cost). Follow tasks.md: specodelic constraint edits 1.x first (ex_jev_optional / ex_jev_verify / ex_jev_infra / ex_jev_version + ex_no_llm_post, ex_run_record amendments; spk lint, ah check, dont check green), then config surface, disabled-path regression guard, verifier trait, threshold gate, infrastructure classification, split cache identity, tidy. Do not start without approving the proposal per the openspec approval gate.",
+            "estimated_minutes": 90,
+            "id": "bajan-4hv",
+            "issue_type": "task",
+            "labels": [
+              "afk",
+              "complexity:l"
+            ],
+            "metadata": {
+              "base_commit": "70773e58496d28cc582681bcc8b63387dd137a5f",
+              "files": [
+                "openspec/changes/add-optional-jev-verification/"
+              ]
+            },
+            "notes": "GATE (machine-encoded): blocked by bajan-sbs (HITL approval of the openspec proposal). Do not claim while blocked — bd ready hides this ticket until the gate closes.",
+            "owner": "charly.vibes@proton.me",
+            "priority": 3,
+            "status": "open",
+            "title": "Implement openspec change add-optional-jev-verification",
+            "updated_at": "2026-11-27T20:37:24Z"
+          },
+          {
+            "comment_count": 0,
+            "created_at": "2026-09-29T12:15:11Z",
+            "created_by": "charly vibes",
+            "dependency_count": 0,
+            "dependent_count": 0,
+            "description": "Follow-up on the filed bug: bare/dotted row references fail when intent ids contain dots (lint.rs Index::resolves last-dot/first-dot split). When fixed upstream, adopt the fixed specodelic and re-run lint/graph on specs/ to confirm 0 dangling. Low priority — our underscore row-id convention avoids the bug today. TYPE: AFK.",
+            "id": "bajan-oyw",
+            "issue_type": "task",
+            "labels": [
+              "afk",
+              "complexity:m"
+            ],
+            "metadata": {
+              "base_commit": "f83d37e5e19566db12c238000d00c5ac78c5d18e",
+              "files": [],
+              "notes": "export.auto was false; re-verify flush after next write"
+            },
+            "owner": "charly.vibes@proton.me",
+            "priority": 4,
+            "status": "deferred",
+            "title": "Track upstream specodelic resolver fix (charly-vibes/specodelic#1)",
+            "updated_at": "2026-09-30T21:54:01Z"
+          }
+        ]
+      },
+      {
+        "name": "git",
+        "observed_at": "2026-12-24T19:45:34.697902039+00:00",
+        "staleness": "fresh",
+        "payload": {
+          "ahead": null,
+          "behind": null,
+          "branch": "feat/standard-gate-enroll",
+          "dirty_files": 24,
+          "upstream_detail": "no upstream configured for this branch"
+        }
+      },
+      {
+        "name": "openspec",
+        "observed_at": "2026-12-24T19:45:34.879113146+00:00",
+        "staleness": "fresh",
+        "payload": {
+          "active_changes": 1,
+          "changes": [
+            {
+              "completedTasks": 0,
+              "lastModified": "2026-11-10T21:50:03.368Z",
+              "name": "add-optional-jev-verification",
+              "status": "in-progress",
+              "totalTasks": 21
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

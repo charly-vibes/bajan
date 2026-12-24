@@ -144,7 +144,13 @@ gates: ci spk-lint ah-check
 # === CI Commands ===
 
 # Full CI pipeline (must match .github/workflows/ci.yml)
-ci: fmt-check lint test build-release
+# Fleet standard gate (DDL-3jm9): enrolled in `ddl gates standard`.
+# Accepted gaps live in .ddl/standard.toml with an expiry; delete them as
+# they are fixed. Runs here and via the lefthook pre-push chain.
+standard-gate:
+    ddl gates standard
+
+ci: fmt-check lint test build-release standard-gate
     @echo "✅ CI pipeline passed"
 
 # Pre-push checks (fast gate)

@@ -1,12 +1,12 @@
 {
   "ok": true,
   "envelope_version": "0.1",
-  "cli_version": "0.5.0",
+  "cli_version": "0.5.1",
   "envelope_kind": "ok",
   "data": {
     "schema_version": "brief.v1",
-    "as_of": "2026-12-15",
-    "generated_at": "2026-12-15T18:47:58.671686888Z",
+    "as_of": "2026-12-24",
+    "generated_at": "2026-12-24T19:45:34.209510779Z",
     "sources": [
       {
         "name": "beads",
@@ -18,8 +18,8 @@
       {
         "name": "git",
         "status": "present",
-        "observed_at": "2026-12-15T18:47:56Z",
-        "staleness": "fresh",
+        "observed_at": "2026-12-15T19:36:09Z",
+        "staleness": "stale",
         "detail": null
       },
       {
@@ -57,33 +57,33 @@
     "needs_retriage": [],
     "recent": [
       {
-        "sha": "bae3cbbd6f095c04a9ca6d4ac683b9f89709421b",
-        "committed_at": "2026-12-15T18:47:56Z",
-        "subject": "chore: fleet pass - ddl 0.15.0, verified bajan/kaya/podras releases, retire versions.ddl.toml, drop unverified escape",
+        "sha": "dd7ff9cb71423f604eba855d327d0839be9b590c",
+        "committed_at": "2026-12-15T19:36:09Z",
+        "subject": "Merge pull request #5 from charly-vibes/release/v0.4.2-ah-verified",
         "outcome": null
       },
       {
-        "sha": "6f876040c7927ce1442ec865df8c60683fa90e81",
-        "committed_at": "2026-12-15T17:21:05Z",
-        "subject": "Merge pull request #2 from charly-vibes/feat/release-v0.4.1",
+        "sha": "b098e92c58bc7be388bb72ed49879ecca9d6ff77",
+        "committed_at": "2026-12-15T19:33:43Z",
+        "subject": "fix: .wai symlink to the relocated .ddl/wai - released wai (2026.11.17) still resolves CONFIG_DIR=.wai (DDL-0p6t's regenerate-symlinks-on-clone shape)",
         "outcome": null
       },
       {
-        "sha": "08a681064dfdef1cb2c9ac704792f6fb89c07a2c",
-        "committed_at": "2026-12-15T17:11:16Z",
-        "subject": "fix: clear pre-existing clippy lints (DDL-v7xd release prep)",
+        "sha": "28db021cf36107d62921c77b726fc536735f4784",
+        "committed_at": "2026-12-15T19:30:29Z",
+        "subject": "chore: rows to verified-capable releases - pretender 0.14.0, sad 0.3.0, specodelic 0.16.0, dont 0.4.2, self 0.4.2, ddl 0.15.1 (provenance+checksums era)",
         "outcome": null
       },
       {
-        "sha": "243a539921a163d111e1720b7fa0c38a2ca46048",
-        "committed_at": "2026-12-15T17:03:26Z",
-        "subject": "style: cargo fmt - clears the pre-existing fmt-check baseline (DDL-v7xd release prep)",
+        "sha": "fbb961e022953e2b8aebec748ff990c9caf788fc",
+        "committed_at": "2026-12-15T19:21:59Z",
+        "subject": "fix(ci): the bootstrap FILENAME must match the release version too (asset 404)",
         "outcome": null
       },
       {
-        "sha": "e91e09defffd5e9f0e954172dba9e9fb783ef389",
-        "committed_at": "2026-12-15T16:55:00Z",
-        "subject": "chore(release): prepare bajan v0.4.1 (DDL-v7xd)",
+        "sha": "5837a0d1ded3be8de1d2e7a94abd587110e51529",
+        "committed_at": "2026-12-15T19:19:54Z",
+        "subject": "ci: bootstrap ddl v0.15.1 - the ./ checksums fix the declared bajan 0.4.2 / kaya 0.4.2 installs need",
         "outcome": null
       }
     ],
@@ -100,8 +100,8 @@
         "recent": 195
       }
     },
-    "head_sha": "bae3cbbd6f095c04a9ca6d4ac683b9f89709421b",
-    "source_hash": "613d5f693c80f2ff0c15c370c23b7906193840e3d69ac7e0c3bc55393db33ade",
+    "head_sha": "dd7ff9cb71423f604eba855d327d0839be9b590c",
+    "source_hash": "eac91c07431edca6cbec7f5c5d5047c2edf55db2e7dfacd97f5501a556b8f966",
     "warnings": [
       {
         "source": "beads",
